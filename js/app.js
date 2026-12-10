@@ -1,0 +1,161 @@
+// Pagina de contratacion de Marco Orato: datos de config.js, formulario a WhatsApp, videos y circuitos.
+(() => {
+  "use strict";
+  document.documentElement.classList.add("js"); // sin JavaScript, todo el contenido queda visible
+  const CFG = window.CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const url = u => (/^https:\/\//.test(u || "") ? u : "");
+  const numero = String(CFG.whatsapp || "").replace(/\D/g, "");
+  const enlace = /^https:\/\/wa\.me\//.test(CFG.whatsappEnlace || "") ? CFG.whatsappEnlace : "";
+  const correo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CFG.correo || "") ? CFG.correo : "";
+
+  // ---------------------------------------------------------------- de que red llega la visita
+  // En cada red se pone el enlace con ?r=ig, ?r=fb, ?r=tt o ?r=yt (ver LEEME.md).
+  const REDES = { ig: "Instagram", fb: "Facebook", tt: "TikTok", yt: "YouTube" };
+  const r = (new URLSearchParams(location.search).get("r") || "").toLowerCase();
+  const origen = REDES[r] || "";
+
+  // ---------------------------------------------------------------- WhatsApp
+  // En los navegadores internos de Instagram o Facebook a veces no se abren pestañas nuevas:
+  // si window.open falla, se navega en la misma pestaña.
+  function ir(u) {
+    const w = window.open(u, "_blank");
+    if (w) w.opener = null; else location.href = u;
+  }
+  function abrirWhatsApp(texto) {
+    if (numero) { ir(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`); return "abierto"; }
+    if (!enlace) return "sin-config";
+    // El enlace corto no lleva texto: copiamos el mensaje para que se pegue en el chat.
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).catch(() => {});
+    ir(enlace);
+    return "copiado";
+  }
+
+  // ---------------------------------------------------------------- formulario
+  const form = $("form"), msg = $("form-msg");
+
+  // El boton del bloque de despachos deja elegido ese servicio
+  document.querySelectorAll("[data-servicio]").forEach(a => {
+    a.addEventListener("click", () => {
+      const op = [...form.servicio.options].find(o => o.value === a.dataset.servicio || o.text === a.dataset.servicio);
+      if (op) form.servicio.value = op.value;
+    });
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const nombre = form.nombre.value.trim(), servicio = form.servicio.value, extra = form.mensaje.value.trim();
+    msg.classList.remove("ok");
+    if (nombre.length < 2) { msg.textContent = "Escribe tu nombre para continuar."; form.nombre.focus(); return; }
+    if (!servicio) { msg.textContent = "Elige el servicio que buscas."; form.servicio.focus(); return; }
+
+    const lineas = [`Hola, Marco. Soy ${nombre}.`, `Servicio que busco: ${servicio}.`];
+    if (extra) lineas.push(extra);
+    if (origen) lineas.push(`(Te vi en ${origen}.)`);
+    const texto = lineas.join("\n");
+
+    const res = abrirWhatsApp(texto);
+    if (res === "abierto") { msg.classList.add("ok"); msg.textContent = "Se abrió WhatsApp con tu mensaje. Solo envíalo."; }
+    else if (res === "copiado") { msg.classList.add("ok"); msg.textContent = "Copiamos tu mensaje: pégalo en el chat de WhatsApp que se abrió y envíalo."; }
+    else if (correo) { location.href = `mailto:${correo}?subject=${encodeURIComponent("Quiero contratar")}&body=${encodeURIComponent(texto)}`; }
+    else msg.textContent = "[COMPLETAR: WhatsApp o correo en js/config.js]";
+  });
+
+  // ---------------------------------------------------------------- canales directos
+  const canales = [];
+  if (numero || enlace) canales.push(`<li><a href="${numero ? "https://wa.me/" + numero : enlace}" target="_blank" rel="noopener">WhatsApp <small>Escríbeme directo</small></a></li>`);
+  else canales.push(`<li><span class="falta">[COMPLETAR: WhatsApp]</span></li>`);
+  if (correo) canales.push(`<li><a href="mailto:${esc(correo)}">Correo <small>${esc(correo)}</small></a></li>`);
+  else canales.push(`<li><span class="falta">[COMPLETAR: correo de contacto]</span></li>`);
+  if (url(CFG.instagram)) canales.push(`<li><a href="${esc(CFG.instagram)}" target="_blank" rel="noopener">Instagram <small>@marco_orato</small></a></li>`);
+  $("canales").innerHTML = canales.join("");
+  $("horario").textContent = CFG.horario ? `Horario de atención: ${CFG.horario}` : "";
+
+  // ---------------------------------------------------------------- redes (solo las que tienen enlace)
+  const redes = [["youtube", "YouTube", "red-yt"], ["instagram", "Instagram", "red-ig"], ["facebook", "Facebook", "red-fb"], ["tiktok", "TikTok", "red-tt"]]
+    .filter(([k]) => url(CFG[k]));
+  $("redes").innerHTML = redes.map(([k, n]) => `<a class="btn ghost chico" href="${esc(CFG[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
+  $("redes-top").innerHTML = redes.map(([k, n, c]) => {
+    const sub = k === "youtube" ? CFG[k] + "?sub_confirmation=1" : CFG[k];
+    return `<a class="btn ${c}" href="${esc(sub)}" target="_blank" rel="noopener">${k === "youtube" ? "▶︎ Suscríbete en YouTube" : "Seguir en " + n}</a>`;
+  }).join("");
+
+  // ---------------------------------------------------------------- tutoriales (videos de YouTube)
+  const videos = (CFG.videos || []).filter(v => /^[\w-]{6,20}$/.test(v.id || ""));
+  $("videos").innerHTML = videos.map(v =>
+    `<a class="yt-card" href="https://youtu.be/${v.id}" target="_blank" rel="noopener"><span class="yt-thumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yt-play" aria-hidden="true"></span>${v.short ? '<span class="yt-tag">Short</span>' : ""}</span><span class="yt-t">${esc(v.t || "")}</span></a>`).join("");
+  if (!videos.length && !redes.length) $("tutoriales").hidden = true;
+
+  // ---------------------------------------------------------------- portal y año
+  if (url(CFG.portal)) document.querySelectorAll("[data-portal]").forEach(a => (a.href = CFG.portal));
+  $("anio").textContent = new Date().getFullYear();
+
+  // ---------------------------------------------------------------- entradas al hacer scroll
+  const aparecen = document.querySelectorAll(".aparece");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(ents => ents.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("visto"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    aparecen.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
+  } else aparecen.forEach(el => el.classList.add("visto"));
+
+  // Boton flotante "Quiero contratar" (celular): aparece despues del inicio y se oculta en el formulario
+  const flot = $("flotante");
+  if ("IntersectionObserver" in window) {
+    let pasoHero = false, enForm = false;
+    const pinta = () => flot.classList.toggle("ver", pasoHero && !enForm);
+    new IntersectionObserver(([en]) => { pasoHero = !en.isIntersecting; pinta(); }).observe($("inicio"));
+    new IntersectionObserver(([en]) => { enForm = en.isIntersecting; pinta(); }, { threshold: .1 }).observe($("contacto"));
+  }
+
+  // ---------------------------------------------------------------- circuitos (mismo dibujo que el portal)
+  const semilla = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const azar = seed => { let s = seed || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; };
+  function trazos(id) {
+    const r = azar(semilla(id)), W = 1200, H = 700, M = 30, lista = [];
+    const fuera = (x, y) => x < M || x > W - M || y < M || y > H - M;
+    const n = 11 + Math.floor(r() * 4);
+    for (let k = 0; k < n; k++) {
+      const lado = k % 4;
+      let x, y, dx = 0, dy = 0;
+      if (lado === 0) { x = 0; y = 40 + r() * 620; dx = 1; }
+      else if (lado === 1) { x = W; y = 40 + r() * 620; dx = -1; }
+      else if (lado === 2) { x = 60 + r() * 1080; y = 0; dy = 1; }
+      else { x = 60 + r() * 1080; y = H; dy = -1; }
+      let d = `M${x.toFixed(0)} ${y.toFixed(0)}`, len = 0;
+      const tramos = 2 + Math.floor(r() * 3);
+      for (let t = 0; t < tramos; t++) {
+        const L = 50 + r() * 170, nx = x + dx * L, ny = y + dy * L;
+        if (fuera(nx, ny)) break;
+        x = nx; y = ny; len += L; d += `L${x.toFixed(0)} ${y.toFixed(0)}`;
+        if (t === tramos - 1) break;
+        const g = r() < .5 ? 1 : -1, q = 25 + r() * 25, ex = x + (dx || g) * q, ey = y + (dy || g) * q;
+        if (fuera(ex, ey)) break;
+        x = ex; y = ey; len += q * Math.SQRT2; d += `L${x.toFixed(0)} ${y.toFixed(0)}`;
+        if (r() < .3) { if (dx) { dy = g; dx = 0; } else { dx = g; dy = 0; } }
+      }
+      if (len >= 40) lista.push({ d, len, x, y });
+    }
+    return lista;
+  }
+  function circuito(sec) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "circuit"); svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("viewBox", "0 0 1200 700"); svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    const id = sec.id || "x", r = azar(semilla(id) ^ 0x9e3779b9);
+    let base = "", carga = "", pulsos = "", nodos = "";
+    trazos(id).forEach((t, k) => {
+      const dc = .7 + t.len / 500, wc = k * .07;
+      const p = t.len / 240 / .6 + r() * 1.5, q = wc + dc + r() * 2.5;
+      const a = `d="${t.d}" pathLength="1000" vector-effect="non-scaling-stroke"`, tp = `--p:${p.toFixed(2)}s;--q:${q.toFixed(2)}s`;
+      base += `<path class="base" ${a}/>`;
+      carga += `<path class="carga" ${a} style="--d:${dc.toFixed(2)}s;--w:${wc.toFixed(2)}s"/>`;
+      pulsos += `<path class="pulso" ${a} style="${tp}"/>`;
+      nodos += `<circle class="nodo" cx="${t.x.toFixed(0)}" cy="${t.y.toFixed(0)}" r="3.5" style="${tp}"/>`;
+    });
+    svg.innerHTML = `<g fill="none">${base}${carga}</g><g class="pulsos" fill="none">${pulsos}</g><g>${nodos}</g>`;
+    sec.prepend(svg);
+  }
+  ["inicio", "portal", "contacto"].forEach(id => $(id) && circuito($(id)));
+})();

@@ -1,15 +1,2 @@
 node_modules
-dist
-.DS_Store
-
-# Herramientas locales de IA (no forman parte del sitio)
-.agents
-.claude
-.codex
-skills-lock.json
-
-# Variables de entorno y plataformas de deploy
-.env
-.env.*
 .vercel
-.wrangler

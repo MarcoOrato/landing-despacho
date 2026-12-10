@@ -1,21 +1,326 @@
 <!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Orato y Asociados — Contaduría pública, consultoría de negocios y automatización de procesos." />
-    <meta name="theme-color" content="#0B2545" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <title>Orato y Asociados — Contaduría y Consultoría</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marco Orato · Contador Público en Puebla</title>
+<meta name="description" content="Contabilidad mensual, impuestos y declaraciones en Puebla, con tus documentos, tu conciliación y tus dudas en tu propio portal de cliente.">
+<meta name="theme-color" content="#0b2545">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Marco Orato · Contador Público">
+<meta property="og:title" content="Tu contabilidad e impuestos al día, con todo en tu propio portal">
+<meta property="og:description" content="Marco Orato, Contador Público en Puebla. Contabilidad, impuestos y tu portal de cliente.">
+<!-- Si cambia el dominio, cambia tambien estas dos direcciones -->
+<meta property="og:image" content="https://landing-despacho.vercel.app/media/og.png">
+<meta property="og:url" content="https://landing-despacho.vercel.app/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilos.css?v=20261210e">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flor" viewBox="0 0 40 40">
+      <g fill="#f4f1ea">
+        <path d="M20 2c4.6 4.4 5.3 10.6 0 16.4C14.7 12.6 15.4 6.4 20 2z"/>
+        <path d="M20 2c4.6 4.4 5.3 10.6 0 16.4C14.7 12.6 15.4 6.4 20 2z" transform="rotate(90 20 20)"/>
+        <path d="M20 2c4.6 4.4 5.3 10.6 0 16.4C14.7 12.6 15.4 6.4 20 2z" transform="rotate(-90 20 20)"/>
+        <path d="M20 2c4.6 4.4 5.3 10.6 0 16.4C14.7 12.6 15.4 6.4 20 2z" transform="rotate(180 20 20)"/>
+      </g>
+    </symbol>
+    <symbol id="ic-flecha" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-chat" viewBox="0 0 16 16"><path d="M8 1.8a6.2 6.2 0 0 0-5.4 9.3L1.8 14.2l3.2-.8A6.2 6.2 0 1 0 8 1.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.6 6.2c.2 1.9 2.3 4 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="ic-ok" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5.6 9.2l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Orato y Asociados, inicio">
+      <svg aria-hidden="true"><use href="#flor"/></svg>
+      <span class="wm"><b>orato</b><small>Y ASOCIADOS</small></span>
+    </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#servicios">Servicios</a><a href="#proceso">C&oacute;mo funciona</a><a href="#portal">Tu portal</a><a href="#nosotros">Nosotros</a><a href="#tutoriales">Tutoriales</a><a href="#despachos">Para despachos</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn ghost chico portal-link" data-portal href="https://portal-orato.vercel.app" target="_blank" rel="noopener">Ya soy cliente</a>
+      <a class="btn chico" href="#contacto">Quiero contratar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 1. Hero ================= -->
+  <section id="inicio" class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow rise">Marco Orato &middot; Contador P&uacute;blico &middot; Puebla, M&eacute;xico</p>
+      <h1 id="hero-title" class="rise d1">Tu contabilidad e impuestos al d&iacute;a, <em>con todo en tu propio portal.</em></h1>
+      <p class="lead rise d2">Para personas y negocios que quieren su contabilidad en orden y sus documentos a la mano, sin perseguir papeles a fin de mes.</p>
+      <div class="ctas rise d3">
+        <a class="btn claro" href="#contacto">Quiero contratar <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a>
+        <a class="btn ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. Servicios ================= -->
+  <section id="servicios" aria-labelledby="serv-title">
+    <div class="wrap">
+      <div class="sec-head aparece">
+        <p class="eyebrow">Servicios contables</p>
+        <h2 id="serv-title">Lo que hago <em>por ti</em>.</h2>
+        <p>Cuatro l&iacute;neas de servicio. En el primer contacto revisamos cu&aacute;l te corresponde.</p>
+      </div>
+
+      <div class="servicios">
+        <article class="card servicio aparece" id="serv-pf">
+          <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-5.5 7-5.5s6.2 1.7 7 5.5"/></svg></span><span class="n">01</span></div>
+          <h3>Personas f&iacute;sicas</h3>
+          <p>Llevo tu contabilidad y tus impuestos al d&iacute;a, sin que persigas papeles a fin de mes.</p>
+          <ul><li>Contabilidad mensual</li><li>Impuestos y declaraciones, con avisos de fechas</li><li>Conciliaci&oacute;n y papeles de trabajo</li><li>Tus documentos y tus dudas en tu portal</li></ul>
+          <div class="mas"><a href="#contacto" data-servicio="Personas físicas">Quiero contratar <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a></div>
+        </article>
+        <article class="card servicio aparece" id="serv-em">
+          <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6M4 20h16"/></svg></span><span class="n">02</span></div>
+          <h3>Empresas</h3>
+          <p>La contabilidad y los impuestos de tu empresa en orden, con la informaci&oacute;n consultable en su portal.</p>
+          <ul><li>Contabilidad mensual</li><li>Impuestos y declaraciones, con avisos de fechas</li><li>Conciliaci&oacute;n y papeles de trabajo</li><li>Documentos y seguimiento en el portal</li></ul>
+          <div class="mas"><a href="#contacto" data-servicio="Empresas">Quiero contratar <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a></div>
+        </article>
+        <article class="card servicio aparece" id="serv-au">
+          <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.7l1.8 1.8 3.2-3.5"/></svg></span><span class="n">03</span></div>
+          <h3>Auditor&iacute;as en tiempo r&eacute;cord</h3>
+          <p>Reviso tu informaci&oacute;n contable y fiscal y te entrego el resultado en poco tiempo.</p>
+          
+          <div class="mas"><a href="#contacto" data-servicio="Auditoría">Quiero contratar <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a></div>
+        </article>
+        <article class="card servicio aparece" id="serv-at">
+          <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M10.5 8V4.5M13.5 8V4.5M8 10.5H4.5M8 13.5H4.5M16 10.5h3.5M16 13.5h3.5M10.5 16v3.5M13.5 16v3.5"/></svg></span><span class="n">04</span></div>
+          <h3>Automatizaci&oacute;n</h3>
+          <p>Menos trabajo manual: un portal para tus clientes y flujos que avisan solos.</p>
+          <ul><li>Portal al cliente replicable</li><li>Flujos de trabajo autom&aacute;ticos</li><li>Recordatorios y avisos fiscales peri&oacute;dicos</li></ul>
+          <div class="mas"><a href="#contacto" data-servicio="Automatización">Quiero contratar <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a> <a class="sec" href="#despachos">&iquest;Tienes un despacho?</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. Como funciona ================= -->
+  <section id="proceso" aria-labelledby="proc-title">
+    <div class="wrap">
+      <div class="sec-head aparece">
+        <p class="eyebrow">C&oacute;mo funciona</p>
+        <h2 id="proc-title">Tres pasos para <em>empezar</em>.</h2>
+      </div>
+      <ol class="pasos">
+        <li class="card aparece"><h3>Me contactas</h3><p>Llenas el formulario o me escribes por mis canales.</p></li>
+        <li class="card aparece"><h3>Revisamos qu&eacute; necesitas</h3><p>Hacemos un diagn&oacute;stico de tu situaci&oacute;n para saber qu&eacute; servicio te corresponde.</p></li>
+        <li class="card aparece"><h3>Entras a tu portal</h3><p>Quedas dado de alta y recibes tu acceso a tu portal de cliente.</p></li>
+      </ol>
+      <p class="centro aparece"><a class="btn claro" href="#contacto">Quiero contratar <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- ================= 4. Portal al cliente ================= -->
+  <section id="portal" aria-labelledby="portal-title">
+    <div class="wrap portal-grid">
+      <div class="aparece">
+        <p class="eyebrow">Tu portal al cliente</p>
+        <h2 id="portal-title" class="h-sec">Tus documentos y tus dudas, <em>en un solo lugar.</em></h2>
+        <p class="p-sec">Como cliente tienes un portal con tu usuario y contrase&ntilde;a. Ah&iacute; est&aacute; tu informaci&oacute;n, sin buscar en correos ni chats.</p>
+        <div class="portal-ctas">
+          <a class="btn" href="#contacto">Quiero contratar <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a>
+          <a class="btn ghost" data-portal href="https://portal-orato.vercel.app" target="_blank" rel="noopener">Ya soy cliente: ir a mi portal</a>
+        </div>
+        <p class="nota-portal">El portal pide tu usuario y contrase&ntilde;a de cliente.</p>
+      </div>
+
+      <ul class="portal-lista aparece">
+        <li class="card"><svg aria-hidden="true"><use href="#ic-ok"/></svg><div><b>Papeles de trabajo</b><span>C&oacute;mo se lleg&oacute; a cada cifra.</span></div></li>
+        <li class="card"><svg aria-hidden="true"><use href="#ic-ok"/></svg><div><b>Tus Excels</b><span>Tus hojas de c&aacute;lculo, a la mano.</span></div></li>
+        <li class="card"><svg aria-hidden="true"><use href="#ic-ok"/></svg><div><b>Conciliaci&oacute;n</b><span>Ordenada y consultable.</span></div></li>
+        <li class="card"><svg aria-hidden="true"><use href="#ic-ok"/></svg><div><b>Constancia de situaci&oacute;n fiscal</b><span>Lista para cuando te la pidan.</span></div></li>
+        <li class="card"><svg aria-hidden="true"><use href="#ic-ok"/></svg><div><b>Mensajes directos</b><span>Me mandas tus dudas desde ah&iacute;.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= Nosotros ================= -->
+  <section id="nosotros" aria-labelledby="nos-title">
+    <div class="wrap">
+      <div class="sec-head ancho aparece">
+        <p class="eyebrow">Qui&eacute;nes somos</p>
+        <h2 id="nos-title">Un despacho que hace las cosas <em>de otra manera</em>.</h2>
+        <p>Orato y Asociados es un despacho contable y fiscal de Puebla que hace las cosas de otra manera. Automatizamos la contabilidad, los impuestos y el control interno de tu negocio para que t&uacute; dejes de perder tiempo en tr&aacute;mites y dinero en errores.</p>
+        <p>Las grandes empresas cuentan con auditor&iacute;a continua, simulaci&oacute;n de escenarios fiscales y tableros de control. Nosotros llevamos esas mismas herramientas a los negocios locales, a un costo accesible.</p>
+      </div>
+
+      <div class="nos-duo">
+        <article class="card aparece"><p class="eyebrow">Misi&oacute;n</p><p class="nos-txt">Eliminar los errores y la ineficiencia de las empresas mediante la automatizaci&oacute;n del control interno, los impuestos y la informaci&oacute;n financiera.</p></article>
+        <article class="card aparece"><p class="eyebrow">Visi&oacute;n</p><p class="nos-txt">Ser el aliado que protege a los negocios de Puebla de la carga fiscal, la inflaci&oacute;n y la desorganizaci&oacute;n administrativa, con un ecosistema de empresas que crecen con informaci&oacute;n clara y oportuna.</p></article>
+      </div>
+
+      <h3 class="nos-h aparece">Lo que nos hace <em>diferentes</em></h3>
+      <div class="nos-dif">
+        <article class="card aparece"><h4>Automatizaci&oacute;n, no horas de trabajo</h4><p>Nuestros sistemas procesan tu informaci&oacute;n con precisi&oacute;n y rapidez. No te cobramos por el tiempo que tardamos, sino por la certeza que te damos.</p></article>
+        <article class="card aparece"><h4>Prevenci&oacute;n antes que correcci&oacute;n</h4><p>Detectamos los riesgos fiscales y las fugas de dinero antes de que se conviertan en multas o p&eacute;rdidas.</p></article>
+        <article class="card aparece"><h4>Informaci&oacute;n para decidir</h4><p>No solo presentamos tus declaraciones: te decimos qu&eacute; significan tus n&uacute;meros y qu&eacute; te conviene hacer.</p></article>
+        <article class="card aparece"><h4>Tecnolog&iacute;a propia</h4><p>Desarrollamos nuestras herramientas: CRM, portales y automatizaciones a la medida de cada negocio.</p></article>
+      </div>
+
+      <h3 class="nos-h aparece">C&oacute;mo <em>trabajamos</em></h3>
+      <ol class="pasos">
+        <li class="card aparece"><h3>Diagn&oacute;stico</h3><p>Revisamos tu situaci&oacute;n fiscal y operativa y te mostramos d&oacute;nde est&aacute;s perdiendo dinero o asumiendo riesgos.</p></li>
+        <li class="card aparece"><h3>Automatizaci&oacute;n</h3><p>Ordenamos y automatizamos tu contabilidad y tus obligaciones.</p></li>
+        <li class="card aparece"><h3>Seguimiento continuo</h3><p>Monitoreamos tus n&uacute;meros cada mes para que siempre sepas d&oacute;nde est&aacute;s.</p></li>
+      </ol>
+
+      <article class="card fundador aparece">
+        <p class="eyebrow">Fundador</p>
+        <h3>C.P. Marco Antonio Orato Hern&aacute;ndez</h3>
+        <p>Contador especializado en contabilidad, auditor&iacute;a y automatizaci&oacute;n de procesos financieros.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= Tutoriales y redes (los mismos del portal) ================= -->
+  <section id="tutoriales" aria-labelledby="vid-title">
+    <div class="wrap">
+      <div class="sec-head aparece">
+        <p class="eyebrow">Tutoriales</p>
+        <h2 id="vid-title">Aprende con mis <em>videos</em>.</h2>
+        <p>Videos cortos y claros para entender tus impuestos.</p>
+      </div>
+      <div class="yt-grid aparece" id="videos"></div>
+      <div class="redes redes-grandes aparece" id="redes-top" aria-label="Redes sociales"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. Para despachos (mensaje aparte) ================= -->
+  <section id="despachos" class="despachos" aria-labelledby="desp-title">
+    <div class="wrap">
+      <div class="desp-caja aparece">
+        <div class="sec-head">
+          <p class="eyebrow">Para otros despachos contables</p>
+          <h2 id="desp-title">&iquest;Tienes un despacho? <em>Automat&iacute;zalo.</em></h2>
+          <p>Esta parte no es para clientes: es para colegas que quieren darle a sus propios clientes un portal y dejar de hacer a mano lo repetitivo.</p>
+        </div>
+        <div class="desp-grid">
+          <article class="card">
+            <h3>Portal al cliente replicable</h3>
+            <p>Un portal propio para que tu despacho entregue documentos y reciba mensajes de sus clientes.</p>
+          </article>
+          <article class="card">
+            <h3>Automatizaci&oacute;n con flujos</h3>
+            <p>Flujos de trabajo y recordatorios autom&aacute;ticos; por ejemplo, avisos fiscales peri&oacute;dicos para tus clientes.</p>
+          </article>
+        </div>
+        <p><a class="btn sand" href="#contacto" data-servicio="Soy despacho: portal al cliente y automatización">Soy despacho: quiero informaci&oacute;n <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. Preguntas frecuentes (5) ================= -->
+  <section id="preguntas" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head aparece">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 id="faq-title">Antes de <em>contratar</em>.</h2>
+      </div>
+      <div class="faq aparece">
+        <details>
+          <summary>&iquest;Qu&eacute; necesito para empezar?</summary>
+          <p>Contarme tu situaci&oacute;n. En el diagn&oacute;stico te digo qu&eacute; informaci&oacute;n hace falta seg&uacute;n tu caso.</p>
+        </details>
+        <details>
+          <summary>&iquest;C&oacute;mo es el portal?</summary>
+          <p>Es un sitio privado al que entras con tu usuario y contrase&ntilde;a. Ah&iacute; consultas tus papeles de trabajo, tus Excels, tu conciliaci&oacute;n y tu constancia de situaci&oacute;n fiscal, y me mandas mensajes.</p>
+        </details>
+        <details>
+          <summary>&iquest;C&oacute;mo te contacto?</summary>
+          <p>Con el formulario de esta p&aacute;gina o por mis canales directos, que est&aacute;n abajo. Si ya eres cliente, tambi&eacute;n desde tu portal.</p>
+        </details>
+        <details>
+          <summary>&iquest;Qu&eacute; pasa si ya tengo contador?</summary>
+          <p>Escr&iacute;beme y revisamos tu caso. Te digo c&oacute;mo ser&iacute;a el cambio antes de que decidas.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. Contacto / contratacion ================= -->
+  <section id="contacto" aria-labelledby="con-title">
+    <div class="wrap contratar-grid">
+      <div class="contratar-copy aparece">
+        <p class="eyebrow">Contacto</p>
+        <h2 id="con-title" class="h-sec">Cu&eacute;ntame qu&eacute; <em>necesitas</em>.</h2>
+        <p class="p-sec">Llena el formulario y se abre WhatsApp con tu mensaje listo para enviar.</p>
+
+        <!-- Canales directos: se llenan desde js/config.js -->
+        <ul class="canales" id="canales" aria-label="Canales directos"></ul>
+        <p class="horario" id="horario"></p>
+      </div>
+
+      <form class="card form aparece" id="form" novalidate>
+        <h3>Quiero <em>contratar</em></h3>
+        <div class="field">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" placeholder="Nombre y apellido" required>
+        </div>
+        <div class="field">
+          <label for="servicio">&iquest;Qu&eacute; servicio buscas?</label>
+          <select id="servicio" name="servicio" required>
+            <option value="">Selecciona una opci&oacute;n</option>
+            <option>Personas f&iacute;sicas</option>
+            <option>Empresas</option>
+            <option value="Auditoría">Auditor&iacute;a</option>
+            <option value="Automatización">Automatizaci&oacute;n</option>
+            <option>No estoy seguro: quiero un diagn&oacute;stico</option>
+            <option value="Soy despacho: portal al cliente y automatización">Soy despacho: portal al cliente y automatizaci&oacute;n</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" maxlength="600" placeholder="Cu&eacute;ntame brevemente tu situaci&oacute;n."></textarea>
+        </div>
+        <button class="btn claro" type="submit"><svg class="ic-wa" aria-hidden="true"><use href="#ic-chat"/></svg>Enviar por WhatsApp</button>
+        <p class="msg" id="form-msg" role="status" aria-live="polite"></p>
+        <p class="nota">Esta p&aacute;gina no guarda tus datos: solo van en el mensaje que t&uacute; env&iacute;as. No mandes contrase&ntilde;as por aqu&iacute;.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 8. Pie de pagina ================= -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#inicio" aria-label="Orato y Asociados">
+        <svg aria-hidden="true"><use href="#flor"/></svg>
+        <span class="wm"><b>orato</b><small>Y ASOCIADOS</small></span>
+      </a>
+      <p class="pie-txt">Marco Orato &middot; Contador P&uacute;blico &middot; Puebla, M&eacute;xico</p>
+    </div>
+    <!-- Redes: se llenan desde js/config.js (solo salen las que tienen enlace) -->
+    <div class="redes" id="redes" aria-label="Redes sociales"></div>
+    <div class="legal">
+      <span>&copy; <span id="anio">2026</span> Marco Orato</span>
+      <a data-portal href="https://portal-orato.vercel.app" target="_blank" rel="noopener">Portal de clientes</a>
+    </div>
+  </div>
+</footer>
+
+<a class="btn claro flotante" id="flotante" href="#contacto">Quiero contratar</a>
+
+<script src="js/config.js?v=20261210e"></script>
+<script src="js/app.js?v=20261210e"></script>
+</body>
 </html>

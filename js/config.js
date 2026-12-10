@@ -6,7 +6,7 @@ window.CONFIG = {
   // ---- 1. WHATSAPP -------------------------------------------------------
   // Tu numero: 52 + 10 digitos, sin espacios ni signos. Ejemplo: "522221234567".
   // Con numero, el mensaje del formulario llega ya escrito al chat.
-  whatsapp: "",
+  whatsapp: "525658683463",
 
   // Enlace corto de WhatsApp Business (es el que ya usa el portal de clientes).
   // Solo se usa si "whatsapp" esta vacio. Este enlace no acepta texto: la pagina

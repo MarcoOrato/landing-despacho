@@ -312,6 +312,10 @@ footer .pie-txt { color: var(--ink-3); font-size: .84rem; margin-top: 12px; max-
 .nos-h { margin: clamp(48px, 7vw, 80px) 0 24px; font-size: clamp(1.9rem, 4vw, 2.6rem); }
 .nos-dif h4 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; }
 .nos-dif p { margin-top: 10px; color: var(--ink-2); font-weight: 300; font-size: .96rem; }
+.equipo { margin-top: clamp(48px, 7vw, 80px); display: grid; gap: 20px; }
+@media (min-width: 860px) { .equipo { grid-template-columns: 1fr 1fr; } }
+.equipo .fundador { margin-top: 0; }
+.fundador a { color: var(--accent, #7fa3d1); }
 .fundador { margin-top: clamp(48px, 7vw, 80px); background: rgba(11,37,69,.35); border-color: rgba(127,163,209,.35); }
 .fundador h3 { margin-top: 12px; font-size: clamp(1.8rem, 4vw, 2.4rem); }
 .fundador p:not(.eyebrow) { margin-top: 10px; color: var(--ink-2); font-weight: 300; max-width: 60ch; }

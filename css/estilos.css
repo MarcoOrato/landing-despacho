@@ -317,3 +317,5 @@ footer .pie-txt { color: var(--ink-3); font-size: .84rem; margin-top: 12px; max-
 .fundador p:not(.eyebrow) { margin-top: 10px; color: var(--ink-2); font-weight: 300; max-width: 60ch; }
 .fundador .falta-txt { color: var(--warn); font-weight: 400; }
 @media (min-width: 720px) { .servicio.ancha { grid-column: 1 / -1; } .servicio.ancha ul { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+/* Celular: el inicio mide lo que su contenido, sin hueco vacio debajo de los botones */
+@media (max-width: 719px) { .hero { min-height: auto; padding-top: 120px; padding-bottom: 64px; } }

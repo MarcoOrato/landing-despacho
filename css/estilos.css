@@ -319,3 +319,22 @@ footer .pie-txt { color: var(--ink-3); font-size: .84rem; margin-top: 12px; max-
 @media (min-width: 720px) { .servicio.ancha { grid-column: 1 / -1; } .servicio.ancha ul { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
 /* Celular: el inicio mide lo que su contenido, sin hueco vacio debajo de los botones */
 @media (max-width: 719px) { .hero { min-height: auto; padding-top: 120px; padding-bottom: 64px; } }
+
+/* ---------- Servicios por tipo de cliente ---------- */
+.segmentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 6px; margin-bottom: 28px; border: 1px solid var(--line); border-radius: 18px; background: rgba(16,22,34,.55); max-width: 720px; }
+.segmentos button { display: grid; gap: 2px; justify-items: center; padding: 12px 8px; border: 1px solid transparent; border-radius: 13px; background: none; color: var(--ink-2); cursor: pointer; text-align: center;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+.segmentos b { font-family: var(--display); font-weight: 400; font-size: clamp(1.1rem, 3.6vw, 1.45rem); line-height: 1.1; }
+.segmentos span { font-size: .74rem; color: var(--ink-3); }
+.segmentos button[aria-selected="true"] { background: var(--navy); border-color: rgba(127,163,209,.5); color: var(--ink); }
+.segmentos button#tab-de[aria-selected="true"] { background: rgba(200,179,140,.16); border-color: rgba(200,179,140,.55); }
+@media (hover: hover) and (pointer: fine) { .segmentos button:hover { color: var(--ink); border-color: rgba(244,244,244,.15); } }
+.seg-h { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 18px; }
+.seg-p { color: var(--ink-2); font-weight: 300; margin: -8px 0 20px; max-width: 60ch; }
+.js .seg-panel[hidden] { display: none !important; }
+.seg-panel + .seg-panel { margin-top: 48px; }
+.js .seg-panel + .seg-panel { margin-top: 0; }
+.seg-despacho .card { border-color: rgba(200,179,140,.3); }
+.seg-despacho .servicio .mas a { color: var(--sand); }
+.seg-panel .servicio { animation: rise 600ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) { .seg-panel .servicio { animation: none; } }

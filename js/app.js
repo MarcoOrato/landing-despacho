@@ -32,10 +32,33 @@
     return "copiado";
   }
 
+  // ---------------------------------------------------------------- servicios por tipo de cliente (pestañas)
+  const tabs = [...document.querySelectorAll('.segmentos [role="tab"]')];
+  function elegir(tab, foco) {
+    tabs.forEach(t => {
+      const sel = t === tab;
+      t.setAttribute("aria-selected", sel); t.tabIndex = sel ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !sel;
+    });
+    if (foco) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => elegir(t));
+    t.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); elegir(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  if (tabs.length) {
+    // ?para=empresa | despacho abre directo esa pestaña (sirve para enlaces en redes o anuncios)
+    const para = (new URLSearchParams(location.search).get("para") || "").toLowerCase();
+    elegir(tabs[{ empresa: 1, despacho: 2 }[para] || 0]);
+  }
+
   // ---------------------------------------------------------------- formulario
   const form = $("form"), msg = $("form-msg");
 
-  // El boton del bloque de despachos deja elegido ese servicio
+  // Cada boton "Quiero contratar" deja elegido su servicio en el formulario
   document.querySelectorAll("[data-servicio]").forEach(a => {
     a.addEventListener("click", () => {
       const op = [...form.servicio.options].find(o => o.value === a.dataset.servicio || o.text === a.dataset.servicio);

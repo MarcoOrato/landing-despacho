@@ -338,3 +338,12 @@ footer .pie-txt { color: var(--ink-3); font-size: .84rem; margin-top: 12px; max-
 .seg-despacho .servicio .mas a { color: var(--sand); }
 .seg-panel .servicio { animation: rise 600ms var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) { .seg-panel .servicio { animation: none; } }
+
+/* ---------- Plus: sistema completo ---------- */
+.plus { position: relative; margin: 0 0 32px; padding: 22px 22px 22px 26px; max-width: 720px; border: 1px solid rgba(200,179,140,.35); border-radius: 18px;
+  background: linear-gradient(135deg, rgba(200,179,140,.10), rgba(11,37,69,.35)); }
+.plus::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--sand); }
+.plus .eyebrow { margin-bottom: 8px; }
+.plus-t { font-family: var(--display); font-size: clamp(1.35rem, 4.2vw, 1.8rem); line-height: 1.2; color: var(--ink); margin: 0 0 10px; }
+.plus-t em { color: var(--sand); }
+.plus-p { color: var(--ink-2); font-weight: 300; margin: 0; max-width: 60ch; }

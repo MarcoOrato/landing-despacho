@@ -360,3 +360,22 @@ footer .pie-txt { color: var(--ink-3); font-size: .84rem; margin-top: 12px; max-
 
 /* Botones "Soy..." de la portada */
 @media (max-width: 719px) { .ctas.soy { display: grid; width: 100%; max-width: 360px; } .ctas.soy .btn { justify-content: center; } }
+
+/* ---------- Buscador de servicios ---------- */
+.buscar { position: relative; display: flex; align-items: center; max-width: 720px; margin: -12px 0 10px; }
+.buscar > svg { position: absolute; left: 18px; width: 18px; height: 18px; color: var(--ink-3); pointer-events: none; }
+.buscar input { width: 100%; padding: 14px 46px 14px 48px; border: 1px solid var(--line); border-radius: 999px; background: rgba(16,22,34,.55);
+  color: var(--ink); font: inherit; font-size: 1rem; transition: border-color 200ms ease, background-color 200ms ease; }
+.buscar input::placeholder { color: var(--ink-3); }
+.buscar input:focus { outline: none; border-color: rgba(127,163,209,.7); background: rgba(16,22,34,.8); }
+.buscar input::-webkit-search-cancel-button { display: none; }
+.buscar button { position: absolute; right: 8px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--ink-2); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.buscar button:hover { background: rgba(244,244,244,.08); color: var(--ink); }
+.buscar-info { min-height: 1.2em; margin: 0 0 18px 18px; font-size: .85rem; color: var(--ink-3); }
+.buscar-nada { max-width: 720px; margin: 0 0 24px; padding: 20px 22px; border: 1px dashed var(--line); border-radius: 18px; color: var(--ink-2); }
+.buscar-nada p { margin: 0 0 14px; }
+.buscando .segmentos button { opacity: .55; }
+.buscando .segmentos button[aria-selected="true"] { background: none; border-color: transparent; color: var(--ink-2); }
+.buscando .seg-panel + .seg-panel:not([hidden]) { margin-top: 40px; }
+.js .servicio[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/estilos.css?v=202612151113">
+<link rel="stylesheet" href="css/estilos.css?v=20261215b">
 </head>
 <body>
 
@@ -91,6 +91,18 @@
         <button type="button" role="tab" id="tab-pf" aria-controls="seg-pf" aria-selected="true"><small>&iquest;Eres</small><b>persona f&iacute;sica?</b><span>o emprendedor</span></button>
         <button type="button" role="tab" id="tab-em" aria-controls="seg-em" aria-selected="false" tabindex="-1"><small>&iquest;Eres</small><b>empresa?</b><span>persona moral</span></button>
         <button type="button" role="tab" id="tab-de" aria-controls="seg-de" aria-selected="false" tabindex="-1"><small>&iquest;Eres</small><b>despacho?</b><span>contable</span></button>
+      </div>
+
+      <div class="buscar" id="buscar" role="search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <label class="sr" for="q">Buscar un servicio</label>
+        <input id="q" type="search" placeholder="Busca un servicio: auditor&iacute;a, p&aacute;gina web, IA&hellip;" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="q-borrar" aria-label="Borrar b&uacute;squeda" hidden>&times;</button>
+      </div>
+      <p class="buscar-info" id="q-info" aria-live="polite"></p>
+      <div class="buscar-nada" id="q-nada" hidden>
+        <p>No encontr&eacute; ese servicio en la lista. Escr&iacute;benos y te decimos si podemos ayudarte.</p>
+        <a class="btn claro chico" href="#contacto" data-servicio="No estoy seguro: quiero un diagnóstico">Escribir por WhatsApp <svg aria-hidden="true"><use href="#ic-flecha"/></svg></a>
       </div>
 
       <div class="seg-panel" id="seg-pf" role="tabpanel" aria-labelledby="tab-pf">
@@ -384,7 +396,7 @@
 
 <a class="btn claro flotante" id="flotante" href="#contacto">Quiero contratar</a>
 
-<script src="js/config.js?v=202612151113"></script>
-<script src="js/app.js?v=202612151113"></script>
+<script src="js/config.js?v=20261215b"></script>
+<script src="js/app.js?v=20261215b"></script>
 </body>
 </html>

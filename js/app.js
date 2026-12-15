@@ -34,7 +34,10 @@
 
   // ---------------------------------------------------------------- servicios por tipo de cliente (pestañas)
   const tabs = [...document.querySelectorAll('.segmentos [role="tab"]')];
+  let actual = tabs[0];
   function elegir(tab, foco) {
+    actual = tab;
+    if (q && q.value) limpiarBusqueda();
     tabs.forEach(t => {
       const sel = t === tab;
       t.setAttribute("aria-selected", sel); t.tabIndex = sel ? 0 : -1;
@@ -57,6 +60,37 @@
     const idx = { persona: 0, empresa: 1, despacho: 2 };
     document.querySelectorAll("[data-para]").forEach(a =>
       a.addEventListener("click", () => elegir(tabs[idx[a.dataset.para] || 0])));
+  }
+
+  // ---------------------------------------------------------------- buscador de servicios
+  // Busca en las tres pestañas a la vez (titulo, descripcion y puntos), sin importar acentos.
+  var q = $("q");
+  function limpiarBusqueda() { q.value = ""; buscar(); }
+  function sinAcentos(t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function buscar() {
+    const texto = sinAcentos(q.value.trim());
+    const servicios = $("servicios");
+    $("q-borrar").hidden = !texto;
+    servicios.classList.toggle("buscando", !!texto);
+    let total = 0;
+    document.querySelectorAll(".seg-panel").forEach(panel => {
+      let hay = 0;
+      panel.querySelectorAll(".servicio").forEach(card => {
+        const palabras = sinAcentos([...card.querySelectorAll("h3, p, li")].map(e => e.textContent).join(" ")).split(/[^a-z0-9ñ]+/);
+        const ok = !texto || texto.split(/\s+/).every(p => palabras.some(w => w.startsWith(p)));
+        card.hidden = !ok; if (ok) hay++;
+      });
+      panel.hidden = texto ? !hay : panel.id !== actual.getAttribute("aria-controls");
+      total += hay;
+    });
+    $("q-nada").hidden = !texto || total > 0;
+    $("q-info").textContent = texto && total ? (total === 1 ? "1 servicio encontrado" : total + " servicios encontrados") : "";
+  }
+  if (q && tabs.length) {
+    $("buscar").hidden = false;
+    q.addEventListener("input", buscar);
+    q.addEventListener("keydown", e => { if (e.key === "Escape") limpiarBusqueda(); });
+    $("q-borrar").addEventListener("click", () => { limpiarBusqueda(); q.focus(); });
   }
 
   // ---------------------------------------------------------------- formulario

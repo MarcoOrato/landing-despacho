@@ -357,3 +357,6 @@ footer .pie-txt { color: var(--ink-3); font-size: .84rem; margin-top: 12px; max-
 .hero-plus span { display: block; margin-bottom: 4px; color: var(--sand); font-size: .7rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
 .segmentos small { font-size: .78rem; color: var(--ink-3); letter-spacing: .02em; }
 .segmentos button[aria-selected="true"] small { color: var(--ink-2); }
+
+/* Botones "Soy..." de la portada */
+@media (max-width: 719px) { .ctas.soy { display: grid; width: 100%; max-width: 360px; } .ctas.soy .btn { justify-content: center; } }

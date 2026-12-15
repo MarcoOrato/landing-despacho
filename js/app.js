@@ -53,6 +53,10 @@
     // ?para=empresa | despacho abre directo esa pestaña (sirve para enlaces en redes o anuncios)
     const para = (new URLSearchParams(location.search).get("para") || "").toLowerCase();
     elegir(tabs[{ empresa: 1, despacho: 2 }[para] || 0]);
+    // Botones "Soy..." de la portada: abren la pestaña que corresponde
+    const idx = { persona: 0, empresa: 1, despacho: 2 };
+    document.querySelectorAll("[data-para]").forEach(a =>
+      a.addEventListener("click", () => elegir(tabs[idx[a.dataset.para] || 0])));
   }
 
   // ---------------------------------------------------------------- formulario

@@ -436,7 +436,7 @@ footer address.pie-txt { font-style: normal; margin-top: 6px; }
 /* ---------- Servicios: circuitos de fondo y animacion ---------- */
 /* El panel de circuitos acompana al lector mientras recorre la lista (sticky, no se estira) */
 #servicios > .circuit { position: sticky; top: 0; display: block; height: 100vh; height: 100dvh; margin-bottom: -100vh; margin-bottom: -100dvh; opacity: .6; }
-.servicio.fila { position: relative; background: linear-gradient(90deg, rgba(30,29,32,.55), rgba(30,29,32,.18) 70%, rgba(30,29,32,.4)); }
+.servicio.fila { position: relative; }
 /* entrada escalonada al cambiar de pestana o buscar */
 .seg-panel .servicio.fila { animation: fila-in 560ms var(--ease-out) both; animation-delay: calc(var(--i, 1) * 55ms); }
 @keyframes fila-in { from { opacity: 0; transform: translateX(-14px); filter: blur(6px); } }
@@ -458,3 +458,14 @@ footer address.pie-txt { font-style: normal; margin-top: 6px; }
   .seg-panel .servicio.fila, .seg-panel:not([hidden]) .seg-h { animation: none; }
   .servicio.fila::before, .servicio.fila .ic, .servicio.fila h3 { transition: none; }
 }
+
+/* ---------- Servicios en azul marino (como la portada), no gris ---------- */
+#servicios { background: linear-gradient(180deg, transparent 0, var(--navy-2) 180px, var(--navy) 55%, var(--navy-2) calc(100% - 220px), transparent 100%); }
+#servicios .servicios.lista { border-top-color: rgba(127,163,209,.22); }
+#servicios .servicio.fila { border-bottom-color: rgba(127,163,209,.22);
+  background: linear-gradient(90deg, rgba(8,26,50,.6), rgba(8,26,50,.2) 70%, rgba(8,26,50,.45)); }
+#servicios .servicio.fila .ic { background: rgba(6,20,40,.75); border-color: rgba(127,163,209,.3); color: #c9daf0; }
+#servicios .servicio.fila li { border-color: rgba(127,163,209,.28); background: rgba(11,37,69,.45); color: #c9daf0; }
+#servicios .segmentos, #servicios .buscar input { background: rgba(6,20,40,.6); border-color: rgba(127,163,209,.28); }
+#servicios .segmentos button[aria-selected="true"] { background: #13365f; border-color: rgba(127,163,209,.65); }
+#servicios .buscar-nada { border-color: rgba(127,163,209,.3); }

@@ -100,6 +100,16 @@
     $("q-borrar").addEventListener("click", () => { limpiarBusqueda(); q.focus(); });
   }
 
+  // ---------------------------------------------------------------- WhatsApp directo (sin formulario)
+  // Botones con data-wa: abren WhatsApp con el mensaje ya escrito; el cliente solo lo envia.
+  document.querySelectorAll("[data-wa]").forEach(a => a.addEventListener("click", e => {
+    const serv = a.dataset.wa;
+    const [tipo, nombre] = serv.includes(": ") ? [serv.slice(0, serv.indexOf(": ")), serv.slice(serv.indexOf(": ") + 2)] : ["", serv];
+    const lineas = [nombre ? `Hola, Orato y Asociados. Me interesa ${nombre}${tipo ? ` (${tipo.toLowerCase()})` : ""}.` : "Hola, Orato y Asociados. Quiero información sobre sus servicios."];
+    if (origen) lineas.push(`(Te vi en ${origen}.)`);
+    if (abrirWhatsApp(lineas.join("\n")) !== "sin-config") e.preventDefault();
+  }));
+
   // ---------------------------------------------------------------- formulario
   const form = $("form"), msg = $("form-msg");
 
@@ -132,8 +142,7 @@
 
   // ---------------------------------------------------------------- canales directos
   const canales = [];
-  if (numero || enlace) canales.push(`<li><a href="${numero ? "https://wa.me/" + numero : enlace}" target="_blank" rel="noopener">WhatsApp <small>Escríbenos directo</small></a></li>`);
-  else canales.push(`<li><span class="falta">[COMPLETAR: WhatsApp]</span></li>`);
+  // WhatsApp ya tiene su boton grande arriba (Escribir por WhatsApp)
   if (correo) canales.push(`<li><a href="mailto:${esc(correo)}">Correo <small>${esc(correo)}</small></a></li>`);
   else canales.push(`<li><span class="falta">[COMPLETAR: correo de contacto]</span></li>`);
   if (url(CFG.instagram)) canales.push(`<li><a href="${esc(CFG.instagram)}" target="_blank" rel="noopener">Instagram <small>@marco_orato</small></a></li>`);

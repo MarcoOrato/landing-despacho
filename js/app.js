@@ -89,6 +89,13 @@
   if (q && tabs.length) {
     $("buscar").hidden = false;
     q.addEventListener("input", buscar);
+    // En telefono, al tocar la barra la sube bajo el menu para que los resultados se vean debajo (y arriba del teclado)
+    q.addEventListener("focus", () => {
+      if (innerWidth >= 720) return;
+      const menu = document.querySelector("header");
+      const y = $("buscar").getBoundingClientRect().top + scrollY - (menu ? menu.offsetHeight : 0) - 12;
+      setTimeout(() => scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 250);
+    });
     q.addEventListener("keydown", e => { if (e.key === "Escape") limpiarBusqueda(); });
     $("q-borrar").addEventListener("click", () => { limpiarBusqueda(); q.focus(); });
   }

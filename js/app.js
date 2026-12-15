@@ -118,7 +118,7 @@
     if (nombre.length < 2) { msg.textContent = "Escribe tu nombre para continuar."; form.nombre.focus(); return; }
     if (!servicio) { msg.textContent = "Elige el servicio que buscas."; form.servicio.focus(); return; }
 
-    const lineas = [`Hola, Marco. Soy ${nombre}.`, `Servicio que busco: ${servicio}.`];
+    const lineas = [`Hola, Orato y Asociados. Soy ${nombre}.`, `Servicio que busco: ${servicio}.`];
     if (extra) lineas.push(extra);
     if (origen) lineas.push(`(Te vi en ${origen}.)`);
     const texto = lineas.join("\n");
@@ -132,7 +132,7 @@
 
   // ---------------------------------------------------------------- canales directos
   const canales = [];
-  if (numero || enlace) canales.push(`<li><a href="${numero ? "https://wa.me/" + numero : enlace}" target="_blank" rel="noopener">WhatsApp <small>Escríbeme directo</small></a></li>`);
+  if (numero || enlace) canales.push(`<li><a href="${numero ? "https://wa.me/" + numero : enlace}" target="_blank" rel="noopener">WhatsApp <small>Escríbenos directo</small></a></li>`);
   else canales.push(`<li><span class="falta">[COMPLETAR: WhatsApp]</span></li>`);
   if (correo) canales.push(`<li><a href="mailto:${esc(correo)}">Correo <small>${esc(correo)}</small></a></li>`);
   else canales.push(`<li><span class="falta">[COMPLETAR: correo de contacto]</span></li>`);

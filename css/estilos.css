@@ -432,3 +432,29 @@ footer address.pie-txt { font-style: normal; margin-top: 6px; }
   .servicio.fila .ic svg { width: 19px; height: 19px; }
   .fila-cta { grid-column: 2; align-self: start; margin-top: 10px; }
 }
+
+/* ---------- Servicios: circuitos de fondo y animacion ---------- */
+/* El panel de circuitos acompana al lector mientras recorre la lista (sticky, no se estira) */
+#servicios > .circuit { position: sticky; top: 0; display: block; height: 100vh; height: 100dvh; margin-bottom: -100vh; margin-bottom: -100dvh; opacity: .6; }
+.servicio.fila { position: relative; background: linear-gradient(90deg, rgba(30,29,32,.55), rgba(30,29,32,.18) 70%, rgba(30,29,32,.4)); }
+/* entrada escalonada al cambiar de pestana o buscar */
+.seg-panel .servicio.fila { animation: fila-in 560ms var(--ease-out) both; animation-delay: calc(var(--i, 1) * 55ms); }
+@keyframes fila-in { from { opacity: 0; transform: translateX(-14px); filter: blur(6px); } }
+.seg-panel:not([hidden]) .seg-h { animation: rise 520ms var(--ease-out) both; }
+/* linea de energia a la izquierda y brillo del icono al pasar el cursor */
+.servicio.fila::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: linear-gradient(#a9c4e6, #7fa3d1);
+  box-shadow: 0 0 10px rgba(127,163,209,.8); transform: scaleY(0); transform-origin: top; transition: transform 380ms var(--ease-out); }
+.seg-despacho .servicio.fila::before { background: var(--sand); box-shadow: 0 0 10px rgba(200,179,140,.7); }
+.servicio.fila .ic, .servicio.fila h3 { transition: border-color 260ms ease, box-shadow 260ms ease, color 260ms ease, transform 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .servicio.fila:hover::before { transform: scaleY(1); }
+  .servicio.fila:hover .ic { border-color: rgba(127,163,209,.7); color: #e3eefb; box-shadow: 0 0 18px rgba(127,163,209,.35); }
+  .seg-despacho .servicio.fila:hover .ic { border-color: rgba(200,179,140,.7); box-shadow: 0 0 18px rgba(200,179,140,.3); }
+  .servicio.fila:hover h3 { transform: translateX(4px); }
+}
+/* en telefono la linea se enciende al tocar */
+@media (hover: none) { .servicio.fila:active::before { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .seg-panel .servicio.fila, .seg-panel:not([hidden]) .seg-h { animation: none; }
+  .servicio.fila::before, .servicio.fila .ic, .servicio.fila h3 { transition: none; }
+}

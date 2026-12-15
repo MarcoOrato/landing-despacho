@@ -380,3 +380,9 @@ footer address.pie-txt { font-style: normal; margin-top: 6px; }
 .buscando .seg-panel + .seg-panel:not([hidden]) { margin-top: 40px; }
 .js .servicio[hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Segunda linea de la portada y "Y nosotros si te facturamos" */
+.hero .lead.lead-2 { margin-top: 10px; }
+.hero-plus .plus-fac { display: block; margin-top: 8px; color: var(--sand); font-weight: 600; }
+.plus .plus-fac2 { margin: 10px 0 0; font-family: var(--display); font-size: clamp(1.15rem, 3.6vw, 1.45rem); color: var(--sand); }
+.plus .plus-fac2 em { font-style: italic; }

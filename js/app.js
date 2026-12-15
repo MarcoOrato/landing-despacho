@@ -225,5 +225,5 @@
     svg.innerHTML = `<g fill="none">${base}${carga}</g><g class="pulsos" fill="none">${pulsos}</g><g>${nodos}</g>`;
     sec.prepend(svg);
   }
-  ["inicio", "portal", "contacto"].forEach(id => $(id) && circuito($(id)));
+  ["inicio", "contacto"].forEach(id => $(id) && circuito($(id)));
 })();

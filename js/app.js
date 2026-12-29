@@ -16,6 +16,25 @@
   const r = (new URLSearchParams(location.search).get("r") || "").toLowerCase();
   const origen = REDES[r] || "";
 
+  // ---------------------------------------------------------------- contador de visitas sin cookies
+  // Manda solo el origen: la marca del enlace (?r=grupo-emprendedores) o, si no hay, la red de donde viene.
+  // No guarda nada en el navegador. Recargar la pagina no cuenta. Se consulta con VER VISITAS.bat.
+  function contarVisita() {
+    if (!/\.workers\.dev$/.test(location.hostname)) return;
+    const nav = performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type !== "navigate") return;
+    let de = r.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-+|-+$/g, "");
+    if (!de) {
+      let h = "";
+      try { h = new URL(document.referrer).hostname; } catch { /* sin referencia */ }
+      const red = [[/(^|\.)facebook\.com$/, "fb"], [/(^|\.)instagram\.com$/, "ig"], [/(^|\.)youtube\.com$/, "yt"],
+        [/(^|\.)tiktok\.com$/, "tt"], [/(^|\.)google\.[a-z.]+$/, "google"]].find(x => x[0].test(h));
+      de = red ? red[1] : (h && h !== location.hostname ? "otro" : "directo");
+    }
+    fetch("/api/visita", { method: "POST", keepalive: true, credentials: "omit", body: JSON.stringify({ origen: de }) }).catch(() => {});
+  }
+  contarVisita();
+
   // ---------------------------------------------------------------- WhatsApp
   // En los navegadores internos de Instagram o Facebook a veces no se abren pestañas nuevas:
   // si window.open falla, se navega en la misma pestaña.

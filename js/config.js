@@ -30,7 +30,7 @@ window.CONFIG = {
   horario: "",
 
   // ---- 5. PORTAL DE CLIENTES --------------------------------------------
-  portal: "https://portal-orato.vercel.app",
+  portal: "https://portal-orato.rquitectura.workers.dev",
 
   // ---- 6. TUTORIALES (los mismos videos del portal) ----------------------
   // Para agregar uno, copia una linea: id = lo que va despues de youtu.be/ ; short:true si es Short.

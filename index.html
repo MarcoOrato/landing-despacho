@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/estilos.css?v=20261216a">
+<link rel="stylesheet" href="css/estilos.css?v=20261230a">
 </head>
 <body>
 
@@ -539,13 +539,29 @@
     <div class="redes" id="redes" aria-label="Redes sociales"></div>
     <div class="legal">
       <span>&copy; <span id="anio">2026</span> Marco Orato</span>
+      <button type="button" class="ver-cookies" id="ver-cookies" hidden>Cookies</button>
     </div>
   </div>
 </footer>
 
 <a class="btn claro flotante" id="flotante" href="#contacto">Quiero contratar</a>
 
+<!-- Aviso de la cookie de analisis: lo muestra js/app.js -->
+<section class="aviso-cookies" id="aviso-cookies" aria-label="Aviso de cookies" hidden>
+  <div>
+    <p>&iquest;Nos dejas usar una cookie para saber si nuestros enlaces funcionan?</p>
+    <details>
+      <summary>Qu&eacute; guarda</summary>
+      <p>Un n&uacute;mero al azar, el d&iacute;a de tu visita y el enlace por el que llegaste. No guarda tu nombre, tu tel&eacute;fono ni tu direcci&oacute;n IP. Dura 6 meses y no es de publicidad. Si la rechazas, la p&aacute;gina funciona igual. Puedes cambiar tu respuesta en &ldquo;Cookies&rdquo;, al final de la p&aacute;gina, y borramos lo guardado.</p>
+    </details>
+  </div>
+  <div class="aviso-acc">
+    <button type="button" class="btn chico" data-cookies="no">Rechazar</button>
+    <button type="button" class="btn chico" data-cookies="si">Aceptar</button>
+  </div>
+</section>
+
 <script src="js/config.js?v=20261229a"></script>
-<script src="js/app.js?v=20261229b"></script>
+<script src="js/app.js?v=20261230a"></script>
 </body>
 </html>

@@ -486,3 +486,16 @@ footer address.pie-txt { font-style: normal; margin-top: 6px; }
 .wa-directo { margin-top: 26px; padding: 16px 28px; font-size: 1.02rem; }
 .wa-directo .ic-wa { width: 18px; height: 18px; }
 .wa-nota { margin: 10px 0 0; font-size: .85rem; color: var(--ink-3); }
+
+/* ---------- Aviso de cookies ---------- */
+.aviso-cookies { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 760px; margin: 0 auto;
+  display: grid; gap: 12px; padding: 14px 16px; background: var(--navy); border: 1px solid rgba(127,163,209,.4); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.45); font-size: .92rem; }
+.aviso-cookies[hidden], .ver-cookies[hidden] { display: none; }
+.aviso-cookies p { margin: 0; color: var(--ink); }
+.aviso-cookies summary { cursor: pointer; padding: 6px 0; color: var(--accent); font-size: .85rem; }
+.aviso-cookies details p { font-size: .85rem; max-height: 34vh; overflow: auto; }
+.aviso-acc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.aviso-acc .btn { width: 100%; min-height: 44px; justify-content: center; border-color: rgba(244,244,244,.45); }
+.con-aviso .flotante { display: none; }
+.ver-cookies { padding: 4px 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+@media (min-width: 720px) { .aviso-cookies { grid-template-columns: 1fr 240px; align-items: center; } }

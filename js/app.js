@@ -19,10 +19,9 @@
   // ---------------------------------------------------------------- contador de visitas sin cookies
   // Manda solo el origen: la marca del enlace (?r=grupo-emprendedores) o, si no hay, la red de donde viene.
   // No guarda nada en el navegador. Recargar la pagina no cuenta. Se consulta con VER VISITAS.bat.
-  function contarVisita() {
-    if (!/\.workers\.dev$/.test(location.hostname)) return;
-    const nav = performance.getEntriesByType("navigation")[0];
-    if (nav && nav.type !== "navigate") return;
+  const medir = /(^|\.)(workers\.dev|localhost)$/.test(location.hostname);
+  const enviar = (ruta, datos) => fetch(ruta, { method: "POST", keepalive: true, credentials: "same-origin", body: JSON.stringify(datos) });
+  const deDonde = (() => {
     let de = r.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-+|-+$/g, "");
     if (!de) {
       let h = "";
@@ -31,9 +30,32 @@
         [/(^|\.)tiktok\.com$/, "tt"], [/(^|\.)google\.[a-z.]+$/, "google"]].find(x => x[0].test(h));
       de = red ? red[1] : (h && h !== location.hostname ? "otro" : "directo");
     }
-    fetch("/api/visita", { method: "POST", keepalive: true, credentials: "omit", body: JSON.stringify({ origen: de }) }).catch(() => {});
+    return de;
+  })();
+  const contarWhatsApp = () => { if (medir) enviar("/api/visita", { origen: deDonde, tipo: "wa" }).catch(() => {}); };
+
+  // ---------------------------------------------------------------- cookie de analisis (solo si la persona acepta)
+  // oa_cookies = si | no recuerda la respuesta. oa_id (numero al azar) la pone el servidor al aceptar.
+  if (medir) {
+    const nav = performance.getEntriesByType("navigation")[0], nueva = !nav || nav.type === "navigate";
+    const aviso = $("aviso-cookies"), abrir = $("ver-cookies");
+    const resp = (/(?:^|;\s*)oa_cookies=(si|no)/.exec(document.cookie) || [])[1];
+    if (nueva) enviar("/api/visita", { origen: deDonde }).catch(() => {});
+    if (nueva && resp === "si") enviar("/api/persona", { origen: deDonde }).catch(() => {});
+    const mostrar = v => { aviso.hidden = !v; document.body.classList.toggle("con-aviso", v); };
+    // Sale hasta que la persona empieza a bajar, para no tapar los botones "Soy..." de la portada.
+    if (!resp) addEventListener("scroll", function ver() {
+      if (scrollY < 80) return;
+      removeEventListener("scroll", ver);
+      if (!/oa_cookies=/.test(document.cookie)) mostrar(true);
+    }, { passive: true });
+    aviso.querySelectorAll("[data-cookies]").forEach(b => b.addEventListener("click", () => {
+      mostrar(false);
+      enviar("/api/cookies", { acepta: b.dataset.cookies === "si", origen: deDonde }).catch(() => {});
+    }));
+    abrir.hidden = false;
+    abrir.addEventListener("click", () => { mostrar(true); aviso.querySelector("button").focus(); });
   }
-  contarVisita();
 
   // ---------------------------------------------------------------- WhatsApp
   // En los navegadores internos de Instagram o Facebook a veces no se abren pestañas nuevas:
@@ -43,6 +65,7 @@
     if (w) w.opener = null; else location.href = u;
   }
   function abrirWhatsApp(texto) {
+    if (numero || enlace) contarWhatsApp();
     if (numero) { ir(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`); return "abierto"; }
     if (!enlace) return "sin-config";
     // El enlace corto no lleva texto: copiamos el mensaje para que se pegue en el chat.

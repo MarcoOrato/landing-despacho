@@ -41,6 +41,8 @@
     const aviso = $("aviso-cookies"), abrir = $("ver-cookies");
     const resp = (/(?:^|;\s*)oa_cookies=(si|no)/.exec(document.cookie) || [])[1];
     if (nueva) enviar("/api/visita", { origen: deDonde }).catch(() => {});
+    // Si el navegador trae una pagina anterior (sin el aviso), el resto del sitio debe seguir funcionando
+    if (aviso && abrir) {
     if (nueva && resp === "si") enviar("/api/persona", { origen: deDonde }).catch(() => {});
     const mostrar = v => { aviso.hidden = !v; document.body.classList.toggle("con-aviso", v); };
     // Sale hasta que la persona empieza a bajar, para no tapar los botones "Soy..." de la portada.
@@ -55,6 +57,7 @@
     }));
     abrir.hidden = false;
     abrir.addEventListener("click", () => { mostrar(true); aviso.querySelector("button").focus(); });
+    }
   }
 
   // ---------------------------------------------------------------- WhatsApp
